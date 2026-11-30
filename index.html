@@ -243,7 +243,7 @@ footer p + p{margin-top:8px}
     <div class="tiles">
       <div class="tile"><b>199</b><span>lotes no condomínio</span></div>
       <div class="tile"><b>160 m²</b><span>lote padrão, 8 × 20 m</span></div>
-      <div class="tile"><b>R$ 599</b><span>mensal fixa no plano 168 com semestrais ou anuais</span></div>
+      <div class="tile"><b>R$ 599</b><span>mensal do lote de 160 m² no plano 168 com reforços; proporcional à metragem nos demais</span></div>
       <div class="tile"><b>R$ 165.998,00</b><span>lote de 160 m² no plano de 168 meses</span></div>
     </div>
 </div>
@@ -654,15 +654,16 @@ footer p + p{margin-top:8px}
     var p = r2(a*M2_168);
     var t120 = r2(p*0.90), t36 = r2(p*0.85), tinv = r2(a*M2_INV);
     var e168 = r2(p*0.05), e120 = r2(t120*0.08), e36 = r2(t36*0.15), einv = r2(tinv*0.50);
-    var s168 = (p-e168-168*599)/28;
-    var s120 = (t120-e120-120*699)/20;
+    var m168 = r2(599*a/160), m120 = r2(699*a/160); // mensais proporcionais (599/699 no lote de 160 m2 — regra de 18/11/2026)
+    var s168 = (p-e168-168*m168)/28;
+    var s120 = (t120-e120-120*m120)/20;
     return [
       {id:"168s", nome:"168 meses com semestrais", total:p, desc:null, entrada:e168, entradaTxt:"5 × "+brl(r2(e168/5)),
-       mensal:"168 × "+brl(599), extra:"28 semestrais de "+brl(r2(s168))+" ou 14 anuais de "+brl(r2(s168*2)), corr:CORR_LONGA, com:[0.05,0.03]},
+       mensal:"168 × "+brl(m168), extra:"28 semestrais de "+brl(r2(s168))+" ou 14 anuais de "+brl(r2(s168*2)), corr:CORR_LONGA, com:[0.05,0.03]},
       {id:"168m", nome:"168 meses só mensais", total:p, desc:null, entrada:e168, entradaTxt:"5 × "+brl(r2(e168/5)),
        mensal:"168 × "+brl(r2((p-e168)/168)), extra:null, corr:CORR_LONGA, com:[0.05,0.03]},
       {id:"120s", nome:"120 meses com semestrais", total:t120, desc:"10% abaixo do 168", entrada:e120, entradaTxt:"5 × "+brl(r2(e120/5)),
-       mensal:"120 × "+brl(699), extra:"20 semestrais de "+brl(r2(s120))+" ou 10 anuais de "+brl(r2(s120*2)), corr:CORR_LONGA, com:[0.05,0.03]},
+       mensal:"120 × "+brl(m120), extra:"20 semestrais de "+brl(r2(s120))+" ou 10 anuais de "+brl(r2(s120*2)), corr:CORR_LONGA, com:[0.05,0.03]},
       {id:"120m", nome:"120 meses só mensais", total:t120, desc:"10% abaixo do 168", entrada:e120, entradaTxt:"5 × "+brl(r2(e120/5)),
        mensal:"120 × "+brl(r2((t120-e120)/120)), extra:null, corr:CORR_LONGA, com:[0.05,0.03]},
       {id:"36", nome:"36 meses", total:t36, desc:"15% abaixo do 168", entrada:e36, entradaTxt:"5 × "+brl(r2(e36/5)),
@@ -834,7 +835,7 @@ footer p + p{margin-top:8px}
     ["Documentação","Quais documentos o cliente precisa?","Para a ficha de proposta: nome completo, CPF, RG, estado civil, profissão, endereço, telefone e e-mail. Se for casado ou houver segundo comprador, os mesmos dados dele."]
   ];
   var OBJ = [
-    ["Está caro.","Vamos olhar pelo que cabe no mês. No plano de 168 meses a mensal é fixa em R$ 599, com entrada de 5% dividida em 5 vezes. Se você tiver mais fôlego, o plano de 120 meses sai 10% mais barato e o de 36 meses, 15%.","Totais do lote de 160 m²: R$ 165.998,00 em 168 meses, R$ 149.398,20 em 120 e R$ 141.098,30 em 36. O m² sai a R$ 1.037,49 no plano de 168 meses; anúncios de lotes em outros condomínios fechados de Ananindeua pedem de R$ 1.687 a R$ 1.910 por m² (consulta em 12/11/2026)."],
+    ["Está caro.","Vamos olhar pelo que cabe no mês. No plano de 168 meses a mensal do lote de 160 m² é R$ 599 (proporcional à metragem nos lotes especiais), com entrada de 5% dividida em 5 vezes. Se você tiver mais fôlego, o plano de 120 meses sai 10% mais barato e o de 36 meses, 15%.","Totais do lote de 160 m²: R$ 165.998,00 em 168 meses, R$ 149.398,20 em 120 e R$ 141.098,30 em 36. O m² sai a R$ 1.037,49 no plano de 168 meses; anúncios de lotes em outros condomínios fechados de Ananindeua pedem de R$ 1.687 a R$ 1.910 por m² (consulta em 12/11/2026)."],
     ["Não quero morar em Curuçambá.","Tudo bem, muita gente compra aqui sem intenção de morar. Para quem compra como investimento existe um plano próprio: 50% de entrada e o restante em 12 vezes sem correção, por R$ 101.839,77 no lote de 160 m².","Localização é condição do cliente, não objeção a vencer. Não insista em moradia: mude para a linha de investimento. Não prometa valorização."],
     ["Tenho medo de a obra não sair.","O empreendimento tem incorporação registrada em cartório e alvará emitido. As ruas internas já estão abertas, e a terraplenagem começou. A entrega está prevista até outubro de 2029. Que tal conhecer o terreno e ver de perto?","Matrícula nº 101.841, Registro de Imóveis de Ananindeua. Entrega prevista até outubro de 2029."],
     ["A parcela vai aumentar com a correção.","Vai ser corrigida, sim, e prefiro que você saiba disso agora: INCC durante a obra e, depois da entrega, IPCA mais 1% ao mês. Quem quer evitar a correção longa escolhe um plano mais curto. No Investidor, em 12 vezes, não há correção.","Regra de correção do quadro resumo do contrato. Explicar a correção na venda evita distrato depois."],
@@ -892,7 +893,7 @@ footer p + p{margin-top:8px}
     ["Quantos lotes tem o Reserva Maguary?",["120","160","199","250"],2,"São 199 lotes, numerados de 01 a 199."],
     ["Qual é o lote padrão?",["6 × 20 m, 120 m²","8 × 20 m, 160 m²","10 × 20 m, 200 m²","8 × 25 m, 200 m²"],1,"O padrão é 8 × 20 m, com 160 m². Os especiais vão de 128,76 a 216,95 m²."],
     ["Como é a entrada no plano de 168 meses?",["5% em 5 vezes","10% à vista","15% em 3 vezes","Não tem entrada"],0,"5% do total, divididos em 5 vezes."],
-    ["Qual a mensal fixa do plano de 168 meses com semestrais?",["R$ 499","R$ 599","R$ 699","R$ 938,68"],1,"R$ 599, a menor mensal da tabela. R$ 699 é a mensal fixa do plano de 120 meses."],
+    ["Qual a mensal do lote padrão no plano de 168 meses com semestrais?",["R$ 499","R$ 599","R$ 699","R$ 938,68"],1,"R$ 599 no lote de 160 m². R$ 699 é a mensal do lote padrão no plano de 120 meses. Nos lotes especiais, a mensal é proporcional à metragem."],
     ["Como as parcelas são corrigidas depois da entrega?",["Não são corrigidas","Só pelo INCC","IPCA + 1% ao ano","IPCA + 1% ao mês"],3,"INCC durante a obra. Depois da entrega, IPCA mais 1% ao mês."],
     ["Como funciona o plano Investidor?",["50% de entrada e 12 mensais sem correção","15% de entrada e 36 mensais","5% de entrada e 168 mensais","100% à vista"],0,"50% de entrada, que pode ser dividida em 5 vezes, e o restante em 12 mensais sem correção."],
     ["O que o lote recebe na entrega?",["Medidor de água e padrão de energia instalados","Ponto de água para medidor e ligação de esgoto","Só a demarcação","Muro e calçada"],1,"Ponto de água para medidor individual e ligação de esgoto. Medidor e ligação de energia ficam com o proprietário."],
@@ -945,7 +946,7 @@ footer p + p{margin-top:8px}
     ["Localização","O que fica perto do Reserva Maguary?","O bairro é asfaltado e fica perto do Hospital Santa Maria, de escolas e farmácias e dos supermercados Mix Mateus e Líder. Tem acesso rápido à Avenida Independência e fica próximo da Nova Orla de Ananindeua e do Parque Vila Maguary.","localizacao","perto proximo vizinhanca bairro hospital escola supermercado mercado farmacia orla parque independencia acesso regiao"],
     ["Preço","Quanto custa o lote?","No lote padrão de 160 m²: R$ 165.998,00 em 168 meses, R$ 149.398,20 em 120 meses, R$ 141.098,30 em 36 meses e R$ 101.839,77 no plano Investidor. Para um lote específico, escreva o número dele aqui, por exemplo: lote 83.","planos","preco valor custa total tabela"],
     ["Preço","Qual o preço por m²?","R$ 1.037,49 por m² no plano de 168 meses e R$ 636,50 por m² no plano Investidor. Como referência de mercado, anúncios de lotes de 160 m² em outros condomínios fechados de Ananindeua pedem R$ 1.687 e R$ 1.910 por m² (consulta em 12/11/2026).","resumo","metro quadrado m2 barato concorrente concorrencia comparar mercado"],
-    ["Preço","Qual a menor parcela?","R$ 599 por mês, fixa, no plano de 168 meses com reforços: 28 semestrais de R$ 2.038,08 ou 14 anuais de R$ 4.076,15, no lote de 160 m². Sem reforços, a mensal do plano de 168 meses é de R$ 938,68. Nunca apresente os R$ 599 sem explicar os reforços e a correção.","planos","menor mensal parcela minima barata 599 mensalidade prestacao"],
+    ["Preço","Qual a menor parcela?","R$ 599 por mês no lote de 160 m² (proporcional à metragem nos demais), no plano de 168 meses com reforços: 28 semestrais de R$ 2.038,08 ou 14 anuais de R$ 4.076,15, no lote de 160 m². Sem reforços, a mensal do plano de 168 meses é de R$ 938,68. Nunca apresente os R$ 599 sem explicar os reforços e a correção.","planos","menor mensal parcela minima barata 599 mensalidade prestacao"],
     ["Preço","Tem desconto para pagamento à vista?","Não existe desconto fora da tabela vigente. A condição de menor valor é o plano Investidor: R$ 101.839,77 no lote de 160 m², com 50% de sinal, que pode ser dividido em 5 vezes, e o restante em 12 mensais sem correção.","planos","desconto vista avista negociar abatimento promocao"],
     ["Preço","A tabela de preços vai mudar?","A última mudança foi em 01/12/2026: o lote de referência passou a R$ 165.998,00. Em janeiro de 2027, a 1ª mensal passa a vencer 30 dias após a assinatura do contrato. Para contratos assinados antes disso, confirme o vencimento da 1ª mensal com a coordenação comercial.","planos","tabela nova aumento reajuste janeiro 2027 primeira vence vencimento"],
     ["Vendas","Quantos lotes já foram vendidos?","Mais de 40 lotes vendidos. Os lotes nascentes e os mais próximos do clube são os que acabam primeiro.","resumo","vendido vendas ritmo restam sobram nascente melhores"],
